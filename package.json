@@ -11,6 +11,9 @@
     "dev:server": "npm --prefix server start",
     "dev:client": "npm --prefix client start"
   },
+  "engines": {
+    "node": "22.x"
+  },
   "devDependencies": {
     "husky": "^4.0.0-beta.5"
   },

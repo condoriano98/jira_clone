@@ -1,0 +1,20 @@
+{
+  "//": "Root config so the Vercel function (api/index.ts) is type-checked together with the server code it imports, and so esbuild sees experimentalDecorators when building the function.",
+  "compilerOptions": {
+    "target": "es6",
+    "module": "commonjs",
+    "lib": ["dom", "es6", "es2017", "es2019", "esnext.asynciterable"],
+    "moduleResolution": "node",
+    "typeRoots": ["./server/node_modules/@types"],
+    "types": ["node"],
+    "strict": true,
+    "strictPropertyInitialization": false,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["api/**/*.ts", "server/src/**/*.ts"],
+  "exclude": ["node_modules", "server/node_modules", "client"]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd server && npm install && cd ../client && CYPRESS_INSTALL_BINARY=0 npm install",
+  "buildCommand": "cd client && NODE_OPTIONS=\"$NODE_OPTIONS --openssl-legacy-provider\" npm run build",
+  "outputDirectory": "client/build",
+  "functions": {
+    "api/index.ts": { "maxDuration": 60 }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

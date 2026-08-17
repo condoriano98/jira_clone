@@ -4,10 +4,12 @@
   "author": "Ivor Reic",
   "license": "MIT",
   "scripts": {
-    "pre-commit": "cd api && npm run pre-commit && cd ../client && npm run pre-commit",
-    "install-dependencies": "npm install && cd api && npm install && cd ../client && npm install",
-    "build": "cd api && npm run build && cd ../client && npm run build",
-    "start:production": "cd api && npm run start:production && cd ../client && npm run start:production"
+    "pre-commit": "npm --prefix server run pre-commit && npm --prefix client run pre-commit",
+    "install-dependencies": "npm install && npm --prefix server install && CYPRESS_INSTALL_BINARY=0 npm --prefix client install",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "typecheck": "server/node_modules/.bin/tsc --noEmit -p tsconfig.json",
+    "dev:server": "npm --prefix server start",
+    "dev:client": "npm --prefix client start"
   },
   "devDependencies": {
     "husky": "^4.0.0-beta.5"
